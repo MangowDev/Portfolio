@@ -1,5 +1,5 @@
 import "./Contact.css";
-import { FaGithub, FaInstagram, FaLinkedin, FaTwitter } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 function Contact() {
   return (
@@ -13,15 +13,7 @@ function Contact() {
             how I can contribute to your team!"
           </p>
           <div className="row justify-content-center social-contact-row">
-            <div className="col-lg-6 col-12 d-flex flex-column align-items-left justify-content-left text-left social-contact-col">
-              <a href="https://x.com/Angelniwe33">
-                <FaTwitter /> Twitter
-              </a>
-              <a href="https://www.instagram.com/angeel_rc3/">
-                <FaInstagram /> Instagram
-              </a>
-            </div>
-            <div className="col-lg-6 col-12 d-flex flex-column align-items-right justify-content-right text-left social-contact-col">
+            <div className="col-12 d-flex flex-column align-items-left justify-content-left text-left social-contact-col">
               <a href="https://github.com/MangowDev">
                 <FaGithub /> Github
               </a>

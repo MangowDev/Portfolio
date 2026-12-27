@@ -1,0 +1,19 @@
+.login{position:fixed;inset:0;z-index:200000;display:grid;place-items:center;color:#fff;background:radial-gradient(ellipse 70% 55% at 50% 45%,#4fb4f0,transparent 70%),radial-gradient(ellipse at 20% 90%,#6fd36a88,transparent 45%),linear-gradient(#0a3d7a,#1a6fb8 55%,#082f63);transition:opacity .8s ease,transform .8s ease}
+.login.leaving{opacity:0;transform:scale(1.08);pointer-events:none}
+.login-user{display:flex;flex-direction:column;align-items:center;animation:rise .7s ease backwards}
+.login-avatar{padding:10px;border-radius:18px;border:1px solid #ffffffaa;background:linear-gradient(135deg,#ffffff80,#ffffff20 45%,#ffffff50);box-shadow:0 12px 40px #001a3d99,inset 0 1px 0 #fff}
+.login-avatar img{display:block;width:170px;height:170px;border-radius:9px}
+.login-name{margin:18px 0 16px;font-size:28px;text-shadow:0 2px 6px #001a3d!important}
+.login-row{display:flex;align-items:center;gap:10px;height:44px}
+.login-password{display:flex;align-items:center;width:230px;height:36px;padding:0 10px;overflow:hidden;font-size:12px;letter-spacing:3px;color:#123;background:#fff;border:2px solid #7cc4f5;border-radius:5px;box-shadow:0 0 14px #7fd8ffaa,inset 0 2px 4px #0003}
+.login-password span{font-size:14px;letter-spacing:0;color:#6b7c8f;text-shadow:none!important}
+.login-password i{width:1px;height:18px;background:#123;animation:blink 1s step-end infinite}
+.login-go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#fff;border:1px solid #d5f1ff;background:linear-gradient(#8fd8ff,#2f9be0 49%,#1270bd 51%,#35bce8);box-shadow:0 3px 10px #001a3d88;transition:transform .15s,filter .15s}
+.login-go.pressed{transform:scale(.88);filter:brightness(1.35)}
+.login-welcome{display:flex;align-items:center;gap:14px;height:44px;font-size:22px}
+.login-welcome b{width:28px;height:28px;border-radius:50%;border:3px solid #ffffff30;border-top-color:#fff;border-right-color:#8fe3ff;animation:spin .9s linear infinite}
+.login-skip{position:absolute;right:24px;bottom:24px;padding:7px 18px;color:#fff;border:1px solid #ffffff70;border-radius:6px;background:#ffffff1f}
+html:has(.login:not(.leaving)),html:has(.login:not(.leaving)) body{overflow:hidden}
+html:has(.login:not(.leaving)) :is(.hero>div>*,.portrait,.dock){animation-play-state:paused}
+@keyframes blink{50%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}

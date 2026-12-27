@@ -1,6 +1,3 @@
-import { useState } from "react";
-import "./ProjectsComponent.css";
-import { FaGithub } from "react-icons/fa";
 import BarberApp from "../assets/images/BarberApp.webp";
 import BlackjackMango from "../assets/images/BlackjackMango.webp";
 import FTP from "../assets/images/FTP.webp";
@@ -11,7 +8,8 @@ import Stafko from "../assets/images/Stafko.webp";
 import Superchat from "../assets/images/Superchat.webp";
 
 function ProjectsComponent() {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const openProject = (project) =>
+    window.dispatchEvent(new CustomEvent("open-project", { detail: project }));
 
   const projects = {
     "Melody Mango": {
@@ -89,68 +87,18 @@ function ProjectsComponent() {
   };
 
   return (
-    <div className="container main-projects-container" id="myProjects">
-      <div className="row justify-content-center text-center align-items-center title-projects-row">
-        <h1>Projects</h1>
+    <section className="container" id="myProjects">
+      <h2 className="section-title">Projects</h2>
+      <div className="project-grid">
+        {Object.entries(projects).map(([name, project]) => (
+          <button type="button" key={name} className="card" onClick={() => openProject(project)}>
+            <img src={project.img} alt="" loading="lazy" />
+            <h3>{name}</h3>
+            <p>{project.text}</p>
+          </button>
+        ))}
       </div>
-
-      <div className="row justify-content-center projects-row1">
-        {Object.keys(projects)
-          .slice(0, 4)
-          .map((title) => (
-            <div
-              key={title}
-              className="col-lg-3 col-12 d-flex flex-column align-items-center justify-content-center text-center project-col"
-              onClick={() => setSelectedProject(projects[title])}
-            >
-              <h3>{title}</h3>
-              <p>{projects[title].text}</p>
-            </div>
-          ))}
-      </div>
-
-      <div className="container-fluid project-viewer-container">
-        {selectedProject ? (
-          <div className="row justify-content-between project-viewer-row">
-            <div className="col-lg-6 col-12 d-flex flex-column align-items-center justify-content-center text-center project-viewer-col">
-              <div className="image-container-viewer">
-                <img src={selectedProject.img} alt="Project" />
-                <div className="caption">{selectedProject.caption}</div>
-              </div>
-            </div>
-            <div className="col-lg-6 col-12 d-flex flex-column align-items-center justify-content-center text-center project-viewer-col2">
-              <h2>{selectedProject.title}</h2>
-              <div className="about-separation-bar"></div>
-              <p>{selectedProject.description}</p>
-              <button className="see-more-button">
-                <a href={selectedProject.url}>
-                  <FaGithub /> Visit the repository
-                </a>
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div className="col-12 d-flex flex-column align-items-center justify-content-center text-center project-viewer-col">
-            <h1>Click on a project to view details.</h1>
-          </div>
-        )}
-      </div>
-
-      <div className="row justify-content-center projects-row2">
-        {Object.keys(projects)
-          .slice(4)
-          .map((title) => (
-            <div
-              key={title}
-              className="col-lg-3 col-12 d-flex flex-column align-items-center justify-content-center text-center project-col"
-              onClick={() => setSelectedProject(projects[title])}
-            >
-              <h3>{title}</h3>
-              <p>{projects[title].text}</p>
-            </div>
-          ))}
-      </div>
-    </div>
+    </section>
   );
 }
 

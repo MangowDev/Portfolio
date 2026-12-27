@@ -7,8 +7,11 @@ import Main from "./components/Main";
 import Footer from "./components/Footer";
 import Contact from "./components/Contact";
 import ScrollToTop from "./components/ScrollToTop";
-import FallingStars from "./utils/FallingStars";
 import { useEffect, useState } from "react";
+import "./aero.css";
+import Login from "./components/Login";
+import Desktop from "./components/Desktop";
+import ScrollReveal from "./components/ScrollReveal";
 
 function App() {
   const [isVisible, setIsVisible] = useState(false);
@@ -26,7 +29,6 @@ function App() {
 
   return (
     <Router>
-      <FallingStars />
       <Routes>
         <Route
           path="/"
@@ -59,7 +61,10 @@ function App() {
           }
         />
       </Routes>
+      <ScrollReveal />
+      <Desktop />
       <ScrollToTop />
+      <Login />
     </Router>
   );
 }

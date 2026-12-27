@@ -1,165 +1,67 @@
-import logo from "../assets/images/MangoLogo2.png";
-import "./Header.css";
-import { FaHome, FaUser, FaPen, FaPhone, FaTimes } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import PropTypes from "prop-types";
-import { Link, useNavigate, useLocation } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
+import { FaHome, FaUser, FaPen, FaPhone, FaBars, FaTimes } from "react-icons/fa";
+import logo from "../assets/images/MangoLogo2.png";
 
-function Header(props) {
+function Header({ links }) {
+  const { pathname } = useLocation();
   const navigate = useNavigate();
-  const location = useLocation();
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [section, setSection] = useState("home");
 
   useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") {
-        setIsOpen(false);
-      }
+    const onScroll = () => {
+      const passed = (id) => document.getElementById(id)?.getBoundingClientRect().top < window.innerHeight / 2;
+      setSection(passed("myProjects") ? "projects" : passed("aboutMe") ? "about" : "home");
     };
-
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "";
-    }
-
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKey);
     };
-  }, [isOpen]);
+  }, [pathname]);
 
-  // Automatically close on resize to desktop
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth > 768) {
-        setIsOpen(false);
-      }
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  const handleSectionClick = (sectionId) => {
-    setIsOpen(false);
-    if (location.pathname === "/") {
-      const section = document.getElementById(sectionId);
-      if (section) {
-        section.scrollIntoView({ behavior: "smooth" });
-      }
-    } else {
+  const goTo = (id) => {
+    setOpen(false);
+    const scroll = () =>
+      id ? document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }) : window.scrollTo({ top: 0, behavior: "smooth" });
+    if (pathname === "/") scroll();
+    else {
       navigate("/");
-      setTimeout(() => {
-        const section = document.getElementById(sectionId);
-        if (section) {
-          section.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 100);
+      setTimeout(scroll, 100);
     }
   };
 
-  const navLinks = (isMobile = false) => (
-    <>
-      <Link to="/" onClick={() => isMobile && setIsOpen(false)}>
-        <div className={`nav-link-div ${isMobile ? "mobile-nav-link" : ""}`}>
-          <FaHome />
-          <span>{props.links.home}</span>
-        </div>
-      </Link>
-      <div
-        className={`nav-link-div ${isMobile ? "mobile-nav-link" : ""}`}
-        onClick={() => handleSectionClick("aboutMe")}
-      >
-        <a>
-          <FaUser />
-          <span>{props.links.about}</span>
-        </a>
-      </div>
-      <div
-        className={`nav-link-div ${isMobile ? "mobile-nav-link" : ""}`}
-        onClick={() => handleSectionClick("myProjects")}
-      >
-        <a>
-          <FaPen />
-          <span>{props.links.projects}</span>
-        </a>
-      </div>
-      <Link to="/contact" onClick={() => isMobile && setIsOpen(false)}>
-        <div className={`nav-link-div ${isMobile ? "mobile-nav-link" : ""}`}>
-          <FaPhone />
-          <span>{props.links.contact}</span>
-        </div>
-      </Link>
-    </>
-  );
+  const active = pathname === "/contact" ? "contact" : section;
+  const items = [["home", FaHome, ""], ["about", FaUser, "aboutMe"], ["projects", FaPen, "myProjects"]];
 
   return (
-    <header className="main-header">
-      <div className="header-container">
-        <Link to="/" className="logo-link">
-          <img className="logo-nav-img" src={logo} alt="user-logo" />
+    <header className="dock">
+      <button type="button" className="dock-brand" onClick={() => goTo("")}>
+        <img src={logo} alt="" />
+        <span>MangoDev</span>
+      </button>
+      <button type="button" className="dock-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">
+        {open ? <FaTimes /> : <FaBars />}
+      </button>
+      <nav className={open ? "dock-nav open" : "dock-nav"}>
+        {items.map(([key, Icon, id]) => (
+          <button type="button" key={key} className={active === key ? "dock-link active" : "dock-link"} onClick={() => goTo(id)}>
+            <Icon /> {links[key]}
+          </button>
+        ))}
+        <Link to="/contact" className={active === "contact" ? "dock-link cta active" : "dock-link cta"} onClick={() => setOpen(false)}>
+          <FaPhone /> {links.contact}
         </Link>
-
-        {/* Desktop Navigation */}
-        <nav className="desktop-nav">{navLinks(false)}</nav>
-
-        {/* Mobile Hamburger Button */}
-        <button
-          className={`burger-btn ${isOpen ? "open" : ""}`}
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
-          aria-expanded={isOpen}
-          type="button"
-        >
-          <span className="burger-line"></span>
-          <span className="burger-line"></span>
-          <span className="burger-line"></span>
-        </button>
-      </div>
-
-      {/* Render Mobile Drawer and Backdrop via Portal */}
-      {typeof document !== "undefined" &&
-        createPortal(
-          <>
-            <div
-              className={`mobile-backdrop ${isOpen ? "active" : ""}`}
-              onClick={() => setIsOpen(false)}
-              aria-hidden="true"
-            />
-            <div className={`mobile-nav-drawer ${isOpen ? "open" : ""}`}>
-              <div className="drawer-header">
-                <span className="drawer-title">Navigation</span>
-                <button
-                  className="drawer-close-btn"
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Cerrar menú"
-                  type="button"
-                >
-                  <FaTimes />
-                </button>
-              </div>
-              <nav className="mobile-nav">{navLinks(true)}</nav>
-            </div>
-          </>,
-          document.body,
-        )}
+      </nav>
     </header>
   );
 }
 
-Header.propTypes = {
-  links: PropTypes.shape({
-    home: PropTypes.string,
-    about: PropTypes.string,
-    projects: PropTypes.string,
-    contact: PropTypes.string,
-  }).isRequired,
-};
+Header.propTypes = { links: PropTypes.object.isRequired };
 
 export default Header;
