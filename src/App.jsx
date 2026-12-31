@@ -12,6 +12,7 @@ import "./aero.css";
 import Login from "./components/Login";
 import Desktop from "./components/Desktop";
 import ScrollReveal from "./components/ScrollReveal";
+import FrozenWindows from "./components/FrozenWindows";
 
 function App() {
   const [isVisible, setIsVisible] = useState(false);
@@ -62,6 +63,7 @@ function App() {
         />
       </Routes>
       <ScrollReveal />
+      <FrozenWindows />
       <Desktop />
       <ScrollToTop />
       <Login />

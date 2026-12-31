@@ -46,7 +46,7 @@ function Main() {
 
       <section className="window tools" data-title="Tools and Technologies">
         {tools.map(([name, Icon, url]) => (
-          <a key={name} href={url} className="tool">
+          <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="tool">
             <Icon />
             <span>{name}</span>
           </a>

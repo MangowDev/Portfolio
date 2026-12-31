@@ -14,10 +14,10 @@ function Contact() {
           </p>
           <div className="row justify-content-center social-contact-row">
             <div className="col-12 d-flex flex-column align-items-left justify-content-left text-left social-contact-col">
-              <a href="https://github.com/MangowDev">
+              <a href="https://github.com/MangowDev" target="_blank" rel="noopener noreferrer">
                 <FaGithub /> Github
               </a>
-              <a href="https://www.linkedin.com/in/ángel-robles-76784a313">
+              <a href="https://www.linkedin.com/in/ángel-robles-76784a313" target="_blank" rel="noopener noreferrer">
                 <FaLinkedin /> Linkedin
               </a>
             </div>

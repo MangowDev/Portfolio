@@ -79,7 +79,7 @@ function Desktop() {
             <img src={w.project.img} alt={w.project.title} />
             <small>{w.project.caption}</small>
             <p>{w.project.description}</p>
-            <a className="see-more-button" href={w.project.url}><FaGithub /> Visit the repository</a>
+            <a className="see-more-button" href={w.project.url} target="_blank" rel="noopener noreferrer"><FaGithub /> Visit the repository</a>
           </div>
         </section>
       ))}

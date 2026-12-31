@@ -49,7 +49,7 @@ function Footer() {
         <nav aria-label="Social media">
           <h2>Find me on</h2>
           {socials.map(([name, user, Icon, url]) => (
-            <a key={name} href={url} className="footer-social">
+            <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="footer-social">
               <Icon />
               <span>
                 <b>{name}</b>
